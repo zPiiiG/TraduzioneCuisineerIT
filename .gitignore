@@ -1,0 +1,12 @@
+# Si pubblicano solo la traduzione italiana, la mod e lo strumento di revisione.
+# Tutto il resto (file del gioco, backup, testi originali estratti) resta sul PC.
+/*
+!/.gitignore
+!/README.md
+!/mod/
+!/traduzione/
+!/strumento_revisione/
+
+# generati in locale dalla copia del gioco: contengono i testi originali
+/strumento_revisione/dati_locali.js
+/strumento_revisione/traduzione.js

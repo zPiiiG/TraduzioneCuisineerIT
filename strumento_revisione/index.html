@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisione traduzione italiana - Cuisineer</title>
+<style>
+  :root {
+    --bg: #f6f4f0; --panel: #ffffff; --line: #e2ddd4; --text: #2b2621; --muted: #7a7166;
+    --accent: #b5562b; --accent-soft: #f6e4d9; --warn: #a86b00; --warn-soft: #fbf0d9;
+    --ok: #2f7a4a; --ok-soft: #e1f1e6; --bad: #b23a3a; --bad-soft: #f7e0e0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color: var(--text); background: var(--bg); height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  .stats { color: var(--muted); font-size: 13px; }
+  .stats b { color: var(--text); font-weight: 600; }
+  .spacer { flex: 1; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { filter: brightness(1.08); }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .banner { padding: 8px 16px; background: var(--warn-soft); color: var(--warn); border-bottom: 1px solid var(--line); font-size: 13px; }
+  main { flex: 1; display: grid; grid-template-columns: minmax(300px, 400px) 1fr; min-height: 0; }
+  .side { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--panel); min-height: 0; }
+  .filters { padding: 12px; display: grid; gap: 8px; border-bottom: 1px solid var(--line); }
+  .filters label { font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
+  .filters input, .filters select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; width: 100%; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .count { font-size: 12px; color: var(--muted); }
+  .list { overflow-y: auto; flex: 1; }
+  .item { padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .item:hover { background: #faf8f5; }
+  .item.sel { background: var(--accent-soft); }
+  .item .k { font-size: 11px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .item .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font-size: 11px; padding: 0 6px; border-radius: 10px; }
+  .tag.d { background: var(--warn-soft); color: var(--warn); }
+  .tag.m { background: var(--ok-soft); color: var(--ok); }
+  .more { margin: 8px 12px; }
+  .detail { overflow-y: auto; padding: 20px 24px; min-height: 0; }
+  .empty { color: var(--muted); padding: 40px; text-align: center; }
+  .meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .meta code { font-size: 13px; background: #efebe4; padding: 2px 6px; border-radius: 4px; }
+  .meta .who { color: var(--muted); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  .src { white-space: pre-wrap; }
+  .note { background: var(--warn-soft); border-color: #ecd9ad; }
+  textarea { width: 100%; min-height: 110px; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; padding: 10px; border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  .checks { margin-top: 8px; font-size: 13px; }
+  .checks .bad { color: var(--bad); }
+  .checks .ok { color: var(--ok); }
+  .refs { display: grid; grid-template-columns: 40px 1fr; gap: 6px 10px; font-size: 13px; }
+  .refs b { color: var(--muted); font-weight: 600; }
+  .ctx { display: grid; gap: 2px; }
+  .ctx .c { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .ctx .c:hover { background: #faf8f5; }
+  .ctx .c.cur { background: var(--accent-soft); cursor: default; }
+  .ctx .c .ck { grid-column: 1 / -1; font-size: 11px; color: var(--muted); }
+  .help { font-size: 12px; color: var(--muted); }
+  kbd { font: 11px monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; background: #fff; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } .side { max-height: 45vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Revisione traduzione italiana di Cuisineer</h1>
+  <span class="stats" id="stats"></span>
+  <span class="spacer"></span>
+  <button id="btnReset" title="Elimina tutte le modifiche salvate in questo browser">Annulla tutte le modifiche</button>
+  <button id="btnExport" class="primary" title="Scarica traduzione_it.json con le tue modifiche">Esporta traduzione_it.json</button>
+</header>
+<div class="banner" id="banner" hidden></div>
+<main>
+  <aside class="side">
+    <div class="filters">
+      <label>Cerca (testo italiano, inglese o chiave)
+        <input id="q" type="search" placeholder="es. Biscotti, gattina, NBQUEST">
+      </label>
+      <div class="row2">
+        <label>Mostra
+          <select id="f">
+            <option value="dubbie">Solo frasi dubbie</option>
+            <option value="mod">Solo modificate da te</option>
+            <option value="tutte">Tutte le frasi</option>
+          </select>
+        </label>
+        <label>Categoria
+          <select id="cat"><option value="">Tutte</option></select>
+        </label>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <section class="detail" id="detail"><div class="empty">Seleziona una frase dall'elenco.</div></section>
+</main>
+
+<script src="traduzione.js"></script>
+<script src="dati_locali.js" onerror="window.LOCALE=null"></script>
+<script>
+(function () {
+  "use strict";
+  var STORE = "cuisineer_it_modifiche_v1";
+  var rows = window.TRADUZIONE || [];
+  var L = window.LOCALE || null;
+  var edits = {};
+  try { edits = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { edits = {}; }
+
+  var NAMES = ["POM","POMELO","BISCOTTI","ALDER","BRIQUETTE","NAICHA","ZHENZHU","ANKHILUUN","CHOUX","ECLAIR","QUINCE","PIPPIN",
+    "LANCET","FUSILIER","ANGEL","PUFFER","BASIL","OLIVE","CHIA","RYE","ANZU","GOJI","ROSEMARY","DILL","CHANTERELLE","TRUFFLE",
+    "FUSILLI","ORZO","HOJICHA","WAKOUCHA","SENCHA","PASTELDENATA","PASTEL","PORCINI","DOUFU","IBERICO","KAVIAR","SHIRATAKI",
+    "KAMINI","RAWON","BANHXEO","XIAOLONGBAO","BOURGUIGNON","CHALLENGER1","CHALLENGER2","CHALLENGER3","FINALBOSS"];
+  var PRONOUNS = { ANKHILUUN: "they/them", PORCINI: "they/them", DOUFU: "they/them" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var show = function (s) { return esc(s).replace(/\\n/g, "\n"); };
+  var itOf = function (r) { return edits[r.i] ? edits[r.i].it : (r.it || ""); };
+  var dubOf = function (r) { return edits[r.i] && edits[r.i].dubbio !== undefined ? edits[r.i].dubbio : r.dubbio; };
+  var enOf = function (i) { return L && L.en ? L.en[i] : null; };
+  var save = function () { localStorage.setItem(STORE, JSON.stringify(edits)); };
+
+  var rawCount = {};
+  rows.forEach(function (r) { var c = (r.key || "").split("_")[0]; rawCount[c] = (rawCount[c] || 0) + 1; });
+  function category(key) { var c = (key || "").split("_")[0]; return c && rawCount[c] >= 5 ? c : "ALTRO"; }
+  function speaker(key) {
+    var parts = (key || "").split("_");
+    for (var p = 0; p < parts.length; p++) { if (NAMES.indexOf(parts[p]) >= 0) return parts[p]; }
+    var m = (key || "").match(/(ANKHILUUN|PORCINI|DOUFU|BISCOTTI|BRIQUETTE|ALDER|NAICHA|ZHENZHU)/);
+    return m ? m[1] : "";
+  }
+
+  if (!L) {
+    var b = $("banner"); b.hidden = false;
+    b.textContent = "Testi originali non caricati: avvia Prepara-Strumento.bat (in questa cartella) per leggerli dalla tua copia del gioco, poi ricarica la pagina. Senza, vedrai solo l'italiano.";
+  }
+
+  var cats = {};
+  rows.forEach(function (r) { cats[category(r.key)] = (cats[category(r.key)] || 0) + 1; });
+  Object.keys(cats).sort().forEach(function (c) {
+    var o = document.createElement("option"); o.value = c; o.textContent = c + " (" + cats[c] + ")"; $("cat").appendChild(o);
+  });
+
+  var filtered = [], shown = 0, current = -1, PAGE = 200;
+
+  function stats() {
+    var d = rows.filter(function (r) { return dubOf(r); }).length;
+    var m = Object.keys(edits).length;
+    $("stats").innerHTML = "<b>" + rows.length + "</b> frasi · <b>" + d + "</b> dubbie · <b>" + m + "</b> modificate da te";
+  }
+
+  function applyFilter() {
+    var q = $("q").value.trim().toLowerCase(), f = $("f").value, c = $("cat").value;
+    filtered = rows.filter(function (r) {
+      if (f === "dubbie" && !dubOf(r)) return false;
+      if (f === "mod" && !edits[r.i]) return false;
+      if (c && category(r.key) !== c) return false;
+      if (q) {
+        var hay = (r.key + " " + itOf(r) + " " + (enOf(r.i) || "")).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    shown = 0; $("list").innerHTML = ""; renderMore();
+    $("count").textContent = filtered.length + " frasi trovate";
+  }
+
+  function renderMore() {
+    var list = $("list"), old = list.querySelector(".more"); if (old) old.remove();
+    var frag = document.createDocumentFragment();
+    filtered.slice(shown, shown + PAGE).forEach(function (r) {
+      var d = document.createElement("div"); d.className = "item" + (r.i === current ? " sel" : ""); d.dataset.i = r.i;
+      d.innerHTML = '<div class="k">#' + r.i + " · " + esc(r.key) +
+        (dubOf(r) ? ' <span class="tag d">dubbia</span>' : "") + (edits[r.i] ? ' <span class="tag m">modificata</span>' : "") +
+        '</div><div class="t">' + esc(itOf(r).replace(/\\n/g, " ")) + "</div>";
+      frag.appendChild(d);
+    });
+    list.appendChild(frag); shown += PAGE;
+    if (shown < filtered.length) {
+      var btn = document.createElement("button"); btn.className = "more"; btn.textContent = "Mostra altre " + Math.min(PAGE, filtered.length - shown);
+      btn.onclick = renderMore; list.appendChild(btn);
+    }
+  }
+
+  function tokens(s) {
+    s = s || "";
+    return {
+      ph: (s.match(/\{\d+\}/g) || []).sort().join(" "),
+      nl: (s.match(/\\n/g) || []).length,
+      at: (s.match(/@[A-Z_]+/g) || []).sort().join(" ")
+    };
+  }
+
+  function checks(en, it) {
+    if (en == null) return "";
+    var a = tokens(en), b = tokens(it), out = [];
+    if (a.ph !== b.ph) out.push('<span class="bad">Segnaposti diversi: originale [' + esc(a.ph || "nessuno") + "], italiano [" + esc(b.ph || "nessuno") + "]</span>");
+    if (a.at !== b.at) out.push('<span class="bad">Codici @ diversi: originale [' + esc(a.at || "nessuno") + "], italiano [" + esc(b.at || "nessuno") + "]</span>");
+    if (a.nl !== b.nl) out.push('<span class="bad">A capo (\\n): originale ' + a.nl + ", italiano " + b.nl + "</span>");
+    return out.length ? out.join("<br>") : '<span class="ok">Segnaposti e a capo corrispondono.</span>';
+  }
+
+  function select(i) {
+    current = i;
+    var r = rows[i];
+    document.querySelectorAll(".item.sel").forEach(function (e) { e.classList.remove("sel"); });
+    var it = document.querySelector('.item[data-i="' + i + '"]'); if (it) it.classList.add("sel");
+    var en = enOf(i), sp = speaker(r.key), note = edits[i] && edits[i].nota !== undefined ? edits[i].nota : r.nota;
+    var h = '<div class="meta"><code>' + esc(r.key) + "</code><span>#" + r.i + "</span>";
+    if (sp) h += '<span class="who">Personaggio: ' + esc(sp) + (PRONOUNS[sp] ? " (" + PRONOUNS[sp] + ", usare forme neutre)" : "") + "</span>";
+    if (dubOf(r)) h += '<span class="tag d">dubbia</span>';
+    if (edits[i]) h += '<span class="tag m">modificata</span>';
+    h += "</div>";
+    if (note) h += '<div class="card note"><h3>Nota del traduttore</h3>' + esc(note) + "</div>";
+    h += '<div class="card"><h3>Originale (inglese)</h3><div class="src">' + (en == null ? '<span class="help">non disponibile: avvia Prepara-Strumento.bat</span>' : show(en)) + "</div></div>";
+    h += '<div class="card"><h3>Italiano</h3><textarea id="ta" spellcheck="true" lang="it">' + esc(itOf(r)) + '</textarea>' +
+      '<div class="checks" id="chk"></div>' +
+      '<div class="actions"><button id="bRev">Ripristina la traduzione proposta</button>' +
+      '<button id="bDub">' + (dubOf(r) ? "Segna come risolta" : "Segna come dubbia") + '</button>' +
+      '<button id="bNext" class="primary">Successiva</button>' +
+      '<span class="help">Le modifiche si salvano da sole. <kbd>Ctrl</kbd>+<kbd>Invio</kbd> = successiva. Scrivi <code>\\n</code> per andare a capo nel gioco.</span></div></div>';
+    if (L) {
+      var refs = [["fr", "FR"], ["es", "ES"], ["de", "DE"], ["pt", "PT"]].filter(function (p) { return L[p[0]]; });
+      if (refs.length) {
+        h += '<div class="card"><h3>Altre lingue ufficiali (per capire il senso)</h3><div class="refs">';
+        refs.forEach(function (p) { h += "<b>" + p[1] + "</b><div class=\"src\">" + show(L[p[0]][i]) + "</div>"; });
+        h += "</div></div>";
+      }
+    }
+    h += '<div class="card"><h3>Contesto: frasi vicine nel gioco</h3><div class="ctx">';
+    for (var k = Math.max(0, i - 4); k <= Math.min(rows.length - 1, i + 4); k++) {
+      h += '<div class="c' + (k === i ? " cur" : "") + '" data-i="' + k + '"><div class="ck">#' + k + " · " + esc(rows[k].key) + "</div>" +
+        '<div class="src">' + (enOf(k) == null ? "" : show(enOf(k))) + '</div><div class="src">' + show(itOf(rows[k])) + "</div></div>";
+    }
+    h += "</div></div>";
+    $("detail").innerHTML = h; $("detail").scrollTop = 0;
+    var ta = $("ta");
+    $("chk").innerHTML = checks(en, ta.value);
+    ta.addEventListener("input", function () {
+      var e = edits[i] || {}; e.it = ta.value; edits[i] = e; save();
+      $("chk").innerHTML = checks(en, ta.value); refreshItem(i); stats();
+      var cur = document.querySelector(".ctx .c.cur .src:last-child"); if (cur) cur.innerHTML = show(ta.value);
+    });
+    ta.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.ctrlKey) { ev.preventDefault(); next(); } });
+    $("bRev").onclick = function () { delete edits[i]; save(); stats(); refreshItem(i); select(i); };
+    $("bDub").onclick = function () {
+      var e = edits[i] || { it: itOf(r) }; e.dubbio = !dubOf(r); edits[i] = e; save(); stats(); refreshItem(i); select(i);
+    };
+    $("bNext").onclick = next;
+    document.querySelectorAll(".ctx .c").forEach(function (c) { c.onclick = function () { var k = +c.dataset.i; if (k !== i) select(k); }; });
+  }
+
+  function refreshItem(i) {
+    var el = document.querySelector('.item[data-i="' + i + '"]'); if (!el) return;
+    var r = rows[i];
+    el.innerHTML = '<div class="k">#' + r.i + " · " + esc(r.key) +
+      (dubOf(r) ? ' <span class="tag d">dubbia</span>' : "") + (edits[i] ? ' <span class="tag m">modificata</span>' : "") +
+      '</div><div class="t">' + esc(itOf(r).replace(/\\n/g, " ")) + "</div>";
+  }
+
+  function next() {
+    var pos = filtered.findIndex(function (r) { return r.i === current; });
+    if (pos >= 0 && pos + 1 < filtered.length) {
+      while (shown <= pos + 1) renderMore();
+      select(filtered[pos + 1].i);
+      var el = document.querySelector('.item[data-i="' + filtered[pos + 1].i + '"]'); if (el) el.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  $("list").addEventListener("click", function (e) { var it = e.target.closest(".item"); if (it) select(+it.dataset.i); });
+  ["q", "f", "cat"].forEach(function (id) { $(id).addEventListener("input", applyFilter); });
+
+  $("btnExport").onclick = function () {
+    var out = rows.map(function (r) {
+      var o = { i: r.i, key: r.key, it: r.it, dubbio: r.dubbio, nota: r.nota, manuale: r.manuale };
+      if (edits[r.i]) { o.it = edits[r.i].it; if (edits[r.i].dubbio !== undefined) o.dubbio = edits[r.i].dubbio; o.manuale = true; }
+      return o;
+    });
+    var blob = new Blob([JSON.stringify(out, null, 1)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "traduzione_it.json"; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    alert("File scaricato. Copialo nella cartella 'traduzione' (sostituendo quello esistente) e avvia di nuovo Installa-Italiano.bat per vedere le modifiche nel gioco.");
+  };
+  $("btnReset").onclick = function () {
+    var n = Object.keys(edits).length;
+    if (!n) return;
+    if (confirm("Eliminare tutte le " + n + " modifiche salvate in questo browser? Non si può annullare.")) { edits = {}; save(); stats(); applyFilter(); if (current >= 0) select(current); }
+  };
+
+  stats(); applyFilter();
+  if (filtered.length) select(filtered[0].i);
+})();
+</script>
+</body>
+</html>
