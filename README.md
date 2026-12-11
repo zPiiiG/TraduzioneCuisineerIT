@@ -17,7 +17,7 @@ Tutti i testi del gioco in italiano: dialoghi, menù, missioni, ricette, armi e 
 
 | ⬇️ Download | #️⃣ Download totali | 🛡️ VirusTotal |
 |:---:|:---:|:---:|
-| [Cuisineer-Italiano.zip](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases/latest/download/Cuisineer-Italiano.zip) | [![Download](https://img.shields.io/github/downloads/zPiiiG/TraduzioneCuisineerIT/total?label=&color=4c1)](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases) | [![VirusTotal](https://img.shields.io/badge/VirusTotal-vedi_analisi-4c1?logo=virustotal)](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases/latest) |
+| [Cuisineer-Italiano.zip](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases/latest/download/Cuisineer-Italiano.zip) | [![Download](https://img.shields.io/github/downloads/zPiiiG/TraduzioneCuisineerIT/total?label=&color=4c1)](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases) | [![VirusTotal](https://img.shields.io/badge/VirusTotal-0_rilevamenti-4c1?logo=virustotal)](https://www.virustotal.com/gui/file/6a4e55c50733a1fc55560191645efdb3e6fedba17fb05dfba29ac047dd9068ab) |
 
 Lo zip contiene solo script di testo (PowerShell, C# e file .bat) che puoi aprire e leggere: nessun eseguibile e nessun file del gioco.
 Il link all'analisi VirusTotal e l'impronta SHA-256 del file sono nella [pagina della release](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases/latest).
