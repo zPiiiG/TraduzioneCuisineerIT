@@ -1,0 +1,10 @@
+TRADUZIONE ITALIANA DI CUISINEER
+
+1. Estrai questa cartella dove vuoi (es. sul Desktop).
+2. Chiudi Cuisineer.
+3. Apri la cartella "mod" e fai doppio clic su Installa-Italiano.bat (accetta la richiesta di amministratore).
+   Se il gioco non e' nella cartella Steam predefinita, vedi README.md.
+4. Nel gioco: Impostazioni > Lingua > Italiano.
+
+Per tornare all'originale: mod\Ripristina-Originale.bat
+Dopo un aggiornamento del gioco: rilancia Installa-Italiano.bat.

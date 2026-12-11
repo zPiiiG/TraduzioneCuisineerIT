@@ -1,7 +1,28 @@
+<div align="center">
+
 # Traduzione italiana di Cuisineer
 
-Traduzione amatoriale in italiano del gioco **Cuisineer** (versione PC/Steam), fatta con l'aiuto dell'IA e rivista a mano.
-Traduce tutti i testi del gioco: dialoghi, menù, missioni, descrizioni di piatti, armi, mobili e nemici (6405 frasi).
+Tutti i testi del gioco in italiano: dialoghi, menù, missioni, ricette, armi e nemici.
+
+[![Stelle](https://img.shields.io/github/stars/zPiiiG/TraduzioneCuisineerIT?style=for-the-badge&logo=github&label=Stelle&color=0a7bbb)](https://github.com/zPiiiG/TraduzioneCuisineerIT/stargazers)
+[![Download](https://img.shields.io/github/downloads/zPiiiG/TraduzioneCuisineerIT/total?style=for-the-badge&logo=github&label=Download&color=4c1)](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases)
+[![Versione](https://img.shields.io/github/v/release/zPiiiG/TraduzioneCuisineerIT?style=for-the-badge&label=Versione&color=b5562b)](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases/latest)
+[![Frasi tradotte](https://img.shields.io/badge/Frasi_tradotte-6405%2F6405-4c1?style=for-the-badge)](#)
+
+### [⬇️ Scarica la traduzione (Cuisineer-Italiano.zip)](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases/latest/download/Cuisineer-Italiano.zip)
+
+</div>
+
+### 📦 Download
+
+| ⬇️ Download | #️⃣ Download totali | 🛡️ VirusTotal |
+|:---:|:---:|:---:|
+| [Cuisineer-Italiano.zip](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases/latest/download/Cuisineer-Italiano.zip) | [![Download](https://img.shields.io/github/downloads/zPiiiG/TraduzioneCuisineerIT/total?label=&color=4c1)](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases) | [![VirusTotal](https://img.shields.io/badge/VirusTotal-vedi_analisi-4c1?logo=virustotal)](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases/latest) |
+
+Lo zip contiene solo script di testo (PowerShell, C# e file .bat) che puoi aprire e leggere: nessun eseguibile e nessun file del gioco.
+Il link all'analisi VirusTotal e l'impronta SHA-256 del file sono nella [pagina della release](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases/latest).
+
+Traduzione amatoriale del gioco **Cuisineer** (versione PC/Steam), fatta con l'aiuto dell'IA e rivista a mano.
 
 > Non è una traduzione ufficiale e non è collegata agli sviluppatori o agli editori del gioco.
 > Serve una copia originale di Cuisineer: questo progetto **non contiene file del gioco né i testi originali**.
@@ -15,7 +36,7 @@ Prima di modificare qualcosa, l'installer salva una copia dei file originali nel
 
 ## Installazione
 
-1. Scarica questo progetto (pulsante verde **Code > Download ZIP**) ed estrailo in una cartella qualsiasi.
+1. Scarica **[Cuisineer-Italiano.zip](https://github.com/zPiiiG/TraduzioneCuisineerIT/releases/latest/download/Cuisineer-Italiano.zip)** ed estrailo in una cartella qualsiasi.
 2. Chiudi Cuisineer.
 3. Apri la cartella `mod` e fai doppio clic su **`Installa-Italiano.bat`**.
    - Se Windows chiede i permessi di amministratore, accetta: servono per scrivere nella cartella di Steam.

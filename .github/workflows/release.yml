@@ -1,0 +1,51 @@
+# Crea lo zip scaricabile e lo pubblica come release quando si carica un tag "v*" (es. v1.0).
+# Se nei Secrets del repository c'e' VT_API_KEY (chiave gratuita di virustotal.com),
+# lo zip viene anche analizzato da VirusTotal e il link al risultato viene aggiunto alla release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VT_API_KEY: ${{ secrets.VT_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Crea lo zip
+        run: |
+          mkdir -p out/Cuisineer-Italiano
+          cp -r mod traduzione strumento_revisione README.md LEGGIMI.txt out/Cuisineer-Italiano/
+          cd out && zip -r -X ../Cuisineer-Italiano.zip Cuisineer-Italiano && cd ..
+          echo "SHA256=$(sha256sum Cuisineer-Italiano.zip | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: Pubblica la release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Cuisineer-Italiano.zip
+          body: |
+            ## Traduzione italiana di Cuisineer
+
+            **Scarica `Cuisineer-Italiano.zip` qui sotto (Assets)**, estrailo e fai doppio clic su `mod\Installa-Italiano.bat`.
+            Poi nel gioco: Impostazioni > Lingua > **Italiano**. Istruzioni complete nel file `LEGGIMI.txt` e nel README.
+
+            Lo zip contiene solo script di testo (PowerShell, C# e .bat) che puoi aprire e leggere: nessun eseguibile, nessun file del gioco.
+
+            | File | SHA-256 | VirusTotal |
+            |---|---|---|
+            | Cuisineer-Italiano.zip | `${{ env.SHA256 }}` | [Vedi analisi](https://www.virustotal.com/gui/file/${{ env.SHA256 }}) |
+
+      - name: Analisi VirusTotal
+        if: env.VT_API_KEY != ''
+        uses: crazy-max/ghaction-virustotal@v4
+        with:
+          vt_api_key: ${{ secrets.VT_API_KEY }}
+          update_release_body: true
+          files: Cuisineer-Italiano.zip
