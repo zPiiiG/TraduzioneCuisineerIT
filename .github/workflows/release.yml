@@ -17,7 +17,9 @@ jobs:
     env:
       VT_API_KEY: ${{ secrets.VT_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      # il repository usa SHA-256, che actions/checkout non supporta: si clona con git
+      - name: Scarica il repository
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY" .
 
       - name: Crea lo zip
         run: |
